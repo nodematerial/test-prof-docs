@@ -39,6 +39,7 @@ const guideSidebar = [
   {
     text: 'Misc',
     items: [
+      { text: 'JSON reports', link: '/guide/profilers/json' },
       { text: 'RuboCop cops', link: '/guide/misc/rubocop' },
     ]
   },

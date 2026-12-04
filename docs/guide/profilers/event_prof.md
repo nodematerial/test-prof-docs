@@ -113,6 +113,22 @@ either by the time spent in the event or by the number of occurrences:
 EVENT_PROF_RANK=count EVENT_PROF='instantiation.active_record' be rspec
 ```
 
+## Formats
+
+By default, EventProf prints results to the stdout. You can also dump them as JSON by setting the `EVENT_PROF_FORMAT` env variable (or `config.format`):
+
+```sh
+EVENT_PROF='sql.active_record' EVENT_PROF_FORMAT=json rspec ...
+```
+
+The JSON artifact is written to `tmp/test_prof/event-prof.json` (the path is configurable via the global `output_dir` option). See more about [JSON reports](json.md).
+
+For Minitest you can use the corresponding CLI option:
+
+```sh
+ruby test/my_super_test.rb --event-prof=sql.active_record --event-prof-format=json
+```
+
 See [event_prof.rb](https://github.com/test-prof/test-prof/tree/master/lib/test_prof/event_prof.rb) for all available configuration options and their usage.
 
 ## Using with RSpecStamp
@@ -187,6 +203,35 @@ EVENT_PROF=sidekiq.inline bundle exec rspec
 
 Use this event to profile the time spent running Sidekiq jobs.
 
+### `"callback.run"`
+
+Collects statistics about [ActiveSupport callbacks](https://api.rubyonrails.org/classes/ActiveSupport/Callbacks.html) invocations (`before`/`after`):
+
+```sh
+EVENT_PROF=callback.run bundle exec rspec
+```
+
+Requires `ActiveSupport::Callbacks` to be loaded (e.g., via Rails or `require "active_support/callbacks"`).
+
+The report includes a breakdown by callback, showing the time and the number of invocations for each one (`kind_name filter (Owner)`). Each callback event carries a payload of the form `{label: "..."}`, and events are grouped by that label:
+
+```
+  before_save normalize (Order) → 00:00.012 (42)
+  after_save audit (Order) → 00:00.008 (42)
+  before_save proc at app/models/order.rb:12 (Order) → 00:00.004 (42)
+  before_save Stamper (Order) → 00:00.002 (42)
+  before_validate PresenceValidator(name, email) (Order) → 00:00.001 (42)
+```
+
+The `filter` part depends on the callback type:
+
+- Method name (`Symbol` or `String`): the name itself.
+- Proc or lambda: `proc at <file>:<line>`. Paths inside the project are relative to the current directory; gem paths start with the gem name.
+- Class or module: its name.
+- Any other object: its class name. Objects with an `attributes` array (such as validators) also list the attributes.
+
+**NOTE:** only `before` and `after` callbacks are tracked; `around` callbacks are not instrumented
+
 ## Profile arbitrary methods
 
 You can also add your custom events to profile specific methods (for example, after figuring out some hot calls with [RubyProf](./ruby_prof.md) or [StackProf](./stack_prof.md)).
@@ -218,6 +263,7 @@ You can also provide additional options:
 
 - `top_level: true | false` (defaults to `false`): defines whether you want to take into account only top-level invocations and ignore nested triggers of this event (that's how "factory.create" is [implemented](https://github.com/test-prof/test-prof/blob/master/lib/test_prof/event_prof/custom_events/factory_create.rb))
 - `guard: Proc` (defaults to `nil`): provide a Proc which could prevent from triggering an event: the method is instrumented only if `guard` returns `true`; `guard` is executed using `instance_exec` and the method arguments are passed to it.
+- `payload: Proc` (defaults to `nil`): provide a Proc returning a `Hash` to attach a payload to each event (passed through as the `ActiveSupport::Notifications` payload). When the Hash contains a `:label` key, events sharing the same label are aggregated into a breakdown (see [`"callback.run"`](#callbackrun)). The Proc is evaluated using `instance_exec` and the method arguments are passed to it.
 
 For example:
 
