@@ -124,6 +124,7 @@ const jaGuideSidebar = [
   {
     text: 'その他',
     items: [
+      { text: 'JSON レポート', link: '/ja/guide/profilers/json' },
       { text: 'RuboCop cops', link: '/ja/guide/misc/rubocop' },
     ]
   },

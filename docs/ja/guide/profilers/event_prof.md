@@ -114,7 +114,7 @@ EVENT_PROF_RANK=count EVENT_PROF='instantiation.active_record' be rspec
 EVENT_PROF='sql.active_record' EVENT_PROF_FORMAT=json rspec ...
 ```
 
-JSON の成果物は `tmp/test_prof/event-prof.json` に書き出されます (パスはグローバルの `output_dir` オプションで変更できます)。
+JSON の成果物は `tmp/test_prof/event-prof.json` に書き出されます (パスはグローバルの `output_dir` オプションで変更できます)。詳しくは [JSON レポート](json.md) を参照してください。
 
 Minitest では、対応する CLI オプションを使用できます。
 
@@ -211,7 +211,17 @@ EVENT_PROF=callback.run bundle exec rspec
 ```
   before_save normalize (Order) → 00:00.012 (42)
   after_save audit (Order) → 00:00.008 (42)
+  before_save proc at app/models/order.rb:12 (Order) → 00:00.004 (42)
+  before_save Stamper (Order) → 00:00.002 (42)
+  before_validate PresenceValidator(name, email) (Order) → 00:00.001 (42)
 ```
+
+`filter` の部分は、コールバックの種類によって変わります。
+
+- メソッド名 (`Symbol` または `String`): その名前がそのまま表示されます。
+- Proc またはラムダ: `proc at <file>:<line>` と表示されます。プロジェクト内のパスはカレントディレクトリからの相対パスになり、gem のパスは gem 名から始まります。
+- クラスまたはモジュール: その名前が表示されます。
+- その他のオブジェクト: そのクラス名が表示されます。`attributes` 配列を持つオブジェクト (バリデータなど) の場合は、属性も併せて表示されます。
 
 **注意:** 追跡されるのは `before` と `after` のコールバックのみです。`around` コールバックは計測されません。
 

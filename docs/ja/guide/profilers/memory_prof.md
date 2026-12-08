@@ -78,6 +78,16 @@ Minitest の場合は CLI オプションで指定します。
 ruby test/my_super_test.rb --mem-prof=rs --mem-prof-top-count=10
 ```
 
+## JSON レポート
+
+グローバルの環境変数 `TEST_PROF_FORMAT=json` を設定すると、MemoryProf はレポートを JSON として保存できます。
+
+```sh
+TEST_MEM_PROF='rss' TEST_PROF_FORMAT=json rspec ...
+```
+
+レポートは `tmp/test_prof/memory-prof.json` に書き出され、共通の [JSON フォーマット](json.md) に従います。値はバイト数などの生の数値で記録されます (アロケーション数、RSS のバイト数、GC のナノ秒。人間向けの整形は行われません)。
+
 ## サポートされる Ruby エンジンと OS
 
 現在、アロケーションモードは JRuby ではサポートされていません。

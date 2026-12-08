@@ -28,6 +28,14 @@ TAG_PROF=type TAG_PROF_FORMAT=html bundle exec rspec
 
 <img alt="TagProf UI" data-origin="/assets/tag-prof.gif" src="/assets/tag-prof.gif">
 
+レポートを JSON として出力することもできます:
+
+```sh
+TAG_PROF=type TAG_PROF_FORMAT=json bundle exec rspec
+```
+
+レポートは `tmp/test_prof/tag-prof.json` に書き出され、共通の [JSON フォーマット](json.md) に従います。グローバルのスイッチ `TEST_PROF_FORMAT=json` も同様に使用できます (`TAG_PROF_FORMAT` で明示的に上書きしている場合を除きます)。
+
 ## 使い方
 
 TagProf は RSpec と Minitest の両方で使用できます (Minitest は限定的なサポートです。下記を参照してください)。

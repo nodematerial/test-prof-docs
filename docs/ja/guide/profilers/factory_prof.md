@@ -132,8 +132,13 @@ FPROF=json bundle exec rake test
 出力例:
 
 ```sh
-[TEST PROF INFO] Profile results to JSON: tmp/test_prof/test-prof.result.json
+[TEST PROF INFO] Report written: profiler=factory_prof path=tmp/test_prof/test-prof.result.json
 ```
+
+詳しくは [JSON レポート](json.md) を参照してください。
+
+グローバルのスイッチ `TEST_PROF_FORMAT=json` を設定した場合も、FactoryProf は JSON を出力します
+(`FPROF` で `flamegraph` などの別のプリンターを明示的に選択している場合を除きます)。
 
 ### 出力を減らす
 

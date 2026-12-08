@@ -47,6 +47,16 @@ RD_PROF=1 RD_PROF_TOP=10 rspec ...
 
 また、環境変数 `RD_PROF_LET_TOP=10` で、表示する `let` 宣言の上位件数を指定できます。
 
+## JSON レポート
+
+グローバルの環境変数 `TEST_PROF_FORMAT=json` を設定すると、RSpecDissect はレポートを JSON として保存できます:
+
+```sh
+RD_PROF=1 TEST_PROF_FORMAT=json rspec ...
+```
+
+レポートは `tmp/test_prof/rspec-dissect.json` に書き出され、共通の [JSON フォーマット](json.md) に従います。
+
 ## RSpecStamp と組み合わせて使う
 
 RSpecDissect は [RSpec Stamp](../recipes/rspec_stamp.md) と組み合わせて、 _遅い_ example に自動的にカスタムタグを付けることができます。例:

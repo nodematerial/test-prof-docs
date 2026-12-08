@@ -134,6 +134,16 @@ Minitest::Reporters.use! [YOUR_FAVORITE_REPORTERS]
 **注意**: `minitest-reporters` が gem としてインストールされているものの `Gemfile` には宣言されていない場合は、テストの実行コマンドの前に必ず `bundle exec` を付けてください (いつもそうしているとは思いますが)。
 そうしないと、Minitest のプラグインシステムが原因でエラーになります。このシステムは `$LOAD_PATH` 内のすべてのエントリから `minitest/*_plugin.rb` を探すため、その場合に利用可能となる `minitest-reporters` プラグインの初期化が正しく行われません。
 
+## JSON レポート
+
+グローバルの環境変数 `TEST_PROF_FORMAT=json` を設定すると、FactoryDoctor はレポートを JSON として保存できます。
+
+```sh
+FDOC=1 TEST_PROF_FORMAT=json rspec ...
+```
+
+レポートは `tmp/test_prof/factory-doctor.json` に書き出され、共通の [JSON フォーマット](json.md) に従います。
+
 ## 設定
 
 次の設定パラメータを利用できます (デフォルト値を示しています)。

@@ -128,6 +128,16 @@ TestProf::TPSProf.configure do |config|
 end
 ```
 
+## JSON レポート
+
+環境変数 `TPS_PROF_FORMAT=json` (またはグローバルのスイッチ `TEST_PROF_FORMAT=json`) を設定すると、TPSProf はレポートを JSON として保存できます:
+
+```sh
+TPS_PROF=1 TPS_PROF_FORMAT=json rspec ...
+```
+
+レポートは `tmp/test_prof/tps-prof.json` に書き出され、共通の [JSON フォーマット](json.md) に従います。
+
 ## グループと example を無視する
 
 `tps_prof: :ignore` メタデータを使うと、特定のグループを TPSProf の計測対象から除外できます:

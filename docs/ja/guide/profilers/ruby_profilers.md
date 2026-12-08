@@ -117,7 +117,7 @@ TEST_VERNIER=1 bundle exec rspec ...
 ```sh
 ...
 
-[TEST PROF INFO] Vernier report generated: tmp/test_prof/vernier-report-wall-raw-total.json
+[TEST PROF INFO] Vernier report generated: tmp/test_prof/vernier-report-wall-total.json
 ```
 
 [profile-viewer](https://github.com/tenderlove/profiler/tree/ruby) gem を使うか、プロファイルを [vernier.prof](https://vernier.prof) にアップロードしてください。あるいは、profile-viewer のフォーク元である [profiler.firefox.com](https://profiler.firefox.com) を使うこともできます。
@@ -161,6 +161,24 @@ TestProf::Vernier.configure do |config|
   config.hooks = :rails
 end
 ```
+
+### Vernier のレポートを圧縮する
+
+環境変数 `TEST_VERNIER_GZIP` を設定すると、圧縮された (`.json.gz`) レポートが書き出されます (`vernier` 1.0.0 以上が必要です):
+
+```sh
+TEST_VERNIER=1 TEST_VERNIER_GZIP=1 bundle exec rspec ...
+```
+
+あるいは、`Vernier` の設定で指定することもできます:
+
+```ruby
+TestProf::Vernier.configure do |config|
+  config.gzip = true
+end
+```
+
+それより古い `vernier` を使っている場合、Test Prof は警告をログに出力し、代わりに圧縮されていない (`.json`) レポートを書き出します。
 
 ## RubyProf
 
